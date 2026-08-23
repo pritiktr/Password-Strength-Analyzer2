@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Strength Analyzer</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f2f4f7;
+        }
+
+        .container {
+            width: 400px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        .password-box {
+            display: flex;
+            margin-top: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 8px 0 0 8px;
+            outline: none;
+        }
+
+        button {
+            padding: 12px;
+            border: none;
+            background: #333;
+            color: white;
+            cursor: pointer;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .strength {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .bar {
+            height: 10px;
+            background: #ddd;
+            border-radius: 10px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        #strengthBar {
+            height: 100%;
+            width: 0%;
+            transition: 0.3s;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        .valid {
+            color: green;
+        }
+
+        .invalid {
+            color: red;
+        }
+
+        .suggestion {
+            margin-top: 20px;
+            padding: 12px;
+            background: #f0f0f0;
+            border-radius: 8px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Password Strength Analyzer</h1>
+
+    <label for="password">Enter Password:</label>
+
+    <div class="password-box">
+        <input type="password" id="password"
+               placeholder="Enter your password"
+               oninput="checkPassword()">
+
+        <button onclick="togglePassword()">Show</button>
+    </div>
+
+    <div class="strength">
+        Strength: <span id="strengthText">None</span>
+    </div>
+
+    <div class="bar">
+        <div id="strengthBar"></div>
+    </div>
+
+    <h3>Password Requirements</h3>
+
+    <ul>
+        <li id="length">At least 8 characters</li>
+        <li id="uppercase">Contains uppercase letter</li>
+        <li id="lowercase">Contains lowercase letter</li>
+        <li id="number">Contains a number</li>
+        <li id="special">Contains special character</li>
+        <li id="unique">Not a common password</li>
+    </ul>
+
+    <div class="suggestion" id="suggestion">
+        <strong>Suggestion:</strong>
+        <p id="suggestionText"></p>
+    </div>
+
+</div>
+
+
+<script>
+
+function checkPassword() {
+
+    let password = document.getElementById("password").value;
+
+    let score = 0;
+
+    // Check length
+    if (password.length >= 8) {
+        document.getElementById("length").className = "valid";
+        score++;
+    } else {
+        document.getElementById("length").className = "invalid";
+    }
+
+    // Check uppercase
+    if (/[A-Z]/.test(password)) {
+        document.getElementById("uppercase").className = "valid";
+        score++;
+    } else {
+        document.getElementById("uppercase").className = "invalid";
+    }
+
+    // Check lowercase
+    if (/[a-z]/.test(password)) {
+        document.getElementById("lowercase").className = "valid";
+        score++;
+    } else {
+        document.getElementById("lowercase").className = "invalid";
+    }
+
+    // Check number
+    if (/[0-9]/.test(password)) {
+        document.getElementById("number").className = "valid";
+        score++;
+    } else {
+        document.getElementById("number").className = "invalid";
+    }
+
+    // Check special character
+    if (/[^A-Za-z0-9]/.test(password)) {
+        document.getElementById("special").className = "valid";
+        score++;
+    } else {
+        document.getElementById("special").className = "invalid";
+    }
+
+    // Common password check
+    let commonPasswords = [
+        "password",
+        "12345678",
+        "password123",
+        "qwerty",
+        "admin",
+        "123456"
+    ];
+
+    if (!commonPasswords.includes(password.toLowerCase())) {
+        document.getElementById("unique").className = "valid";
+        score++;
+    } else {
+        document.getElementById("unique").className = "invalid";
+        score = Math.min(score, 2);
+    }
+
+    updateStrength(score, password);
+}
+
+
+function updateStrength(score, password) {
+
+    let strengthText = document.getElementById("strengthText");
+    let strengthBar = document.getElementById("strengthBar");
+    let suggestion = document.getElementById("suggestion");
+    let suggestionText = document.getElementById("suggestionText");
+
+    if (password.length === 0) {
+        strengthText.innerText = "None";
+        strengthBar.style.width = "0%";
+        suggestion.style.display = "none";
+        return;
+    }
+
+    if (score <= 2) {
+
+        strengthText.innerText = "Weak";
+        strengthBar.style.width = "30%";
+        strengthBar.style.background = "red";
+
+        suggestion.style.display = "block";
+        suggestionText.innerText =
+            "Use at least 8 characters with uppercase, lowercase, numbers and special characters.";
+
+    } else if (score <= 4) {
+
+        strengthText.innerText = "Medium";
+        strengthBar.style.width = "65%";
+        strengthBar.style.background = "orange";
+
+        suggestion.style.display = "block";
+        suggestionText.innerText =
+            "Make your password longer and add more unique characters.";
+
+    } else {
+
+        strengthText.innerText = "Strong";
+        strengthBar.style.width = "100%";
+        strengthBar.style.background = "green";
+
+        suggestion.style.display = "block";
+        suggestionText.innerText =
+            "Good password! Avoid reusing it on other websites.";
+    }
+}
+
+
+function togglePassword() {
+
+    let password = document.getElementById("password");
+    let button = document.querySelector("button");
+
+    if (password.type === "password") {
+
+        password.type = "text";
+        button.innerText = "Hide";
+
+    } else {
+
+        password.type = "password";
+        button.innerText = "Show";
+    }
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,200 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body */
+body {
+    font-family: Arial, sans-serif;
+
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+/* Main Container */
+.container {
+    width: 420px;
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 15px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Heading */
+h1 {
+    text-align: center;
+
+    margin-bottom: 10px;
+
+    color: #222;
+}
+
+/* Description */
+.description {
+    text-align: center;
+
+    color: #666;
+
+    margin-bottom: 25px;
+}
+
+/* Label */
+label {
+    font-weight: bold;
+
+    display: block;
+
+    margin-bottom: 8px;
+}
+
+/* Password Box */
+.password-box {
+    display: flex;
+
+    width: 100%;
+}
+
+/* Password Input */
+.password-box input {
+    flex: 1;
+
+    padding: 13px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 8px 0 0 8px;
+
+    font-size: 16px;
+
+    outline: none;
+}
+
+/* Input Focus */
+.password-box input:focus {
+    border-color: #667eea;
+}
+
+/* Show/Hide Button */
+#toggleBtn {
+    padding: 13px 16px;
+
+    border: none;
+
+    background: #667eea;
+
+    color: white;
+
+    cursor: pointer;
+
+    border-radius: 0 8px 8px 0;
+}
+
+/* Button Hover */
+#toggleBtn:hover {
+    background: #4f63c7;
+}
+
+/* Strength Section */
+.strength-section {
+    margin-top: 25px;
+}
+
+/* Strength Text */
+#strengthText {
+    font-weight: bold;
+}
+
+/* Strength Bar */
+.strength-bar {
+    width: 100%;
+
+    height: 12px;
+
+    background: #ddd;
+
+    border-radius: 10px;
+
+    margin-top: 8px;
+
+    overflow: hidden;
+}
+
+/* Strength Bar Progress */
+#strengthBar {
+    height: 100%;
+
+    width: 0%;
+
+    border-radius: 10px;
+
+    transition: all 0.3s ease;
+}
+
+/* Requirements */
+.requirements {
+    margin-top: 25px;
+}
+
+.requirements h3 {
+    margin-bottom: 12px;
+}
+
+/* Requirement Text */
+.requirements p {
+    margin: 8px 0;
+
+    font-size: 14px;
+}
+
+/* Valid */
+.valid {
+    color: green;
+}
+
+/* Invalid */
+.invalid {
+    color: red;
+}
+
+/* Suggestion Box */
+.suggestion {
+    margin-top: 25px;
+
+    padding: 15px;
+
+    background: #f3f4f6;
+
+    border-left: 5px solid #667eea;
+
+    border-radius: 8px;
+}
+
+/* Suggestion Heading */
+.suggestion h3 {
+    margin-bottom: 8px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 500px) {
+
+    .container {
+        width: 90%;
+
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
